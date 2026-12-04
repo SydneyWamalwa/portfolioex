@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<radialGradient id="g" cx="78%" cy="20%" r="80%"><stop offset="0" stop-color="#c3f73a" stop-opacity=".28"/><stop offset=".6" stop-color="#c3f73a" stop-opacity="0"/></radialGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#94a3b8" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="360" fill="#080b12"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#g)"/>
+<rect x="150" y="40" width="340" height="250" rx="14" fill="#0c1019" stroke="#c3f73a" stroke-opacity=".5" stroke-width="2"/>
+<rect x="170" y="66" width="170" height="34" rx="12" fill="#e6edf7" fill-opacity=".1"/>
+<rect x="300" y="112" width="170" height="34" rx="12" fill="#c3f73a" fill-opacity=".3"/>
+<rect x="170" y="158" width="210" height="48" rx="12" fill="#e6edf7" fill-opacity=".1"/>
+<rect x="170" y="240" width="300" height="32" rx="10" fill="none" stroke="#e6edf7" stroke-opacity=".2"/>
+<circle cx="452" cy="256" r="9" fill="#c3f73a"/>
+<rect x="18" y="314" width="604" height="30" rx="8" fill="#07090f" fill-opacity=".75"/>
+<text x="32" y="334" font-family="JetBrains Mono,monospace" font-size="13" fill="#c3f73a">AI Support Chatbot</text>
+<text x="608" y="334" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b98ad">placeholder · replace with screenshot</text>
+</svg>

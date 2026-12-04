@@ -127,8 +127,8 @@ section{padding:110px 0;position:relative}
 .sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
 
 /* glass card base */
-.glass{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .3s,background .3s,transform .25s}
-.glass:hover{border-color:var(--line2);background:var(--panel2)}
+.glass{position:relative;background:rgba(11,14,22,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .3s,background .3s,transform .25s}
+.glass:hover{border-color:var(--line2);background:rgba(15,19,29,.92)}
 .spot{overflow:hidden}
 .spot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(195,247,58,.10),transparent 45%)}
@@ -177,11 +177,14 @@ blockquote{margin-top:34px;padding:22px 26px;border-left:2px solid var(--violet)
 .filters button[aria-pressed="true"]{color:#05070c;background:var(--ink);border-color:var(--ink)}
 .filters button[aria-pressed="true"] sup{color:#05070c}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.card{padding:26px;display:flex;flex-direction:column;transform-style:preserve-3d;will-change:transform}
+.card{display:flex;flex-direction:column;transform-style:preserve-3d;will-change:transform}
 .card.hide{display:none}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
-.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;border:1px solid var(--line2);background:var(--bg2)}
-.card .status{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.card{padding:0 0 22px}
+.card>*:not(.thumb){margin-left:24px;margin-right:24px}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);margin-bottom:20px;border-radius:var(--radius) var(--radius) 0 0;background:var(--bg2)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .status{position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;background:rgba(7,9,15,.75);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
 .card h3{font-size:1.2rem;margin-bottom:8px;letter-spacing:-.01em}
 .card p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
 .card .more{display:none;color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line2);padding-top:12px;margin:14px 0 4px}
@@ -447,44 +450,44 @@ const $=s=>document.querySelector(s);
 
 /* ---------- data ---------- */
 const projects=[
- {name:'Know Your Rights',ico:'⚖️',status:'Deployed',cats:['ai','mobile','civic'],
+ {name:'Know Your Rights',img:'img/projects/know-your-rights.svg',status:'Deployed',cats:['ai','mobile','civic'],
   desc:'AI legal assistant app that gives plain-language legal guidance, reviews contracts and generates legal documents.',
   more:'Chat powered by Groq LLaMA 3.1, PDF/Word contract analysis with risk assessment, templates for NDAs, leases, wills and contracts, plus Firebase auth and cloud sync.',
   tags:['Flutter','Dart','Groq AI','Firebase','BLoC'],
   links:[['github','https://github.com/WamalwaSydney/Know-Your-Rights'],['demo video','https://youtu.be/nJwfUVrIj3s']]},
- {name:'Al Shmokh Capital Platform',ico:'🏦',status:'Production · djava',cats:['fintech','cloud'],
+ {name:'Al Shmokh Capital Platform',img:'img/projects/al-shmokh-platform.svg',status:'Production · djava',cats:['fintech','cloud'],
   desc:'Supported shtrade.net, the platform of a financial services group operating in Kuwait, Turkey, Egypt and Malaysia.',
   more:'Managed the production database: wrote and optimised SQL, diagnosed issues through Quarkus and database logs, and applied data patches. Managed the AWS infrastructure and Kubernetes clusters, and handled authentication with JWT and bcrypt.',
   tags:['SQL','Quarkus','JHipster','AWS','Kubernetes','JWT'],confidential:true},
- {name:'Al Shmokh Capital Mobile',ico:'📱',status:'Built at djava',cats:['fintech','mobile'],
+ {name:'Al Shmokh Capital Mobile',img:'img/projects/al-shmokh-mobile.svg',status:'Built at djava',cats:['fintech','mobile'],
   desc:'React Native app for iOS and Android delivering Shariah-compliant financial services.',
   more:'Managed EAS/Expo build pipelines and Apple/Google provisioning, and integrated securely with the Quarkus backend.',
   tags:['React Native','Expo EAS','iOS','Android'],confidential:true},
- {name:'Claude AI Support Chatbot',ico:'🤖',status:'Built at djava',cats:['ai','fintech'],
+ {name:'Claude AI Support Chatbot',img:'img/projects/claude-chatbot.svg',status:'Built at djava',cats:['ai','fintech'],
   desc:'Claude-powered customer support chatbot inside the Al Shmokh Capital web app.',
   more:'Moved AI calls off the Vert.x event loop so WebSockets never block, with graceful error handling for reliable support automation.',
   tags:['Claude AI','Quarkus','Vert.x','WebSocket','Java'],confidential:true},
- {name:'StellarPay',ico:'🌟',status:'Deployed',cats:['fintech','web3'],
+ {name:'StellarPay',img:'img/projects/stellarpay.svg',status:'Deployed',cats:['fintech','web3'],
   desc:'Web payments on the Stellar blockchain using multi-party escrow for secure, trustless transactions.',
   more:'Founding engineer and architect. Also active in bug-bounty security research on the Stellar Disbursement Platform via HackerOne.',
   tags:['Stellar SDK','Escrow','Payments','Security']},
- {name:'DiabetesAI Integration',ico:'🩺',status:'Deployed · Zendawa',cats:['health','ai','cloud'],
+ {name:'DiabetesAI Integration',img:'img/projects/diabetesai.svg',status:'Deployed · Zendawa',cats:['health','ai','cloud'],
   desc:'Connected a DiabetesAI engine to a Laravel healthcare portal through a FastAPI backend.',
   more:'REST endpoints for specialist discovery and appointment booking, deployed on AWS with CI/CD pipelines.',
   tags:['FastAPI','Python','Laravel','AWS','FHIR'],confidential:true},
- {name:'Queen of Peace Initiative',ico:'🕊️',status:'Deployed',cats:['civic','fintech'],
+ {name:'Queen of Peace Initiative',img:'img/projects/queen-of-peace.svg',status:'Deployed',cats:['civic','fintech'],
   desc:'Web app built from scratch for an Isiolo-based non-profit, with mobile money and card payments.',
   more:'Python/Flask backend with authentication, secure payment-gateway integration and full QA testing.',
   tags:['Python','Flask','Payments','SQL'],confidential:true},
- {name:'B&N International Bookings',ico:'🗓️',status:'Deployed · 2021–24',cats:['web'],
+ {name:'B&N International Bookings',img:'img/projects/bn-bookings.svg',status:'Deployed · 2021–24',cats:['web'],
   desc:'Booking and reservation web app, built from the ground up and maintained for over two years.',
   more:'Booking workflows, regular security patches, feature releases and performance updates.',
   tags:['JavaScript','SQL','Responsive Design'],confidential:true},
 ];
 const lab=[
- {name:'ViralVision',ico:'🎬',status:'Prototype',desc:'A Gen Z social platform for AI-generated memes and short videos.',tags:['AI Generation','Social']},
- {name:'NetShare',ico:'📶',status:'Prototype',desc:'Peer-to-peer bandwidth sharing with rewards, to widen internet access.',tags:['P2P','Rewards']},
- {name:'Soteria',ico:'🛡️',status:'Concept',desc:'White-paper concept for a secure digital governance overlay.',tags:['Security','Governance']},
+ {name:'ViralVision',img:'img/projects/viralvision.svg',status:'Prototype',desc:'A Gen Z social platform for AI-generated memes and short videos.',tags:['AI Generation','Social']},
+ {name:'NetShare',img:'img/projects/netshare.svg',status:'Prototype',desc:'Peer-to-peer bandwidth sharing with rewards, to widen internet access.',tags:['P2P','Rewards']},
+ {name:'Soteria',img:'img/projects/soteria.svg',status:'Concept',desc:'White-paper concept for a secure digital governance overlay.',tags:['Security','Governance']},
 ];
 const cats={all:'all',fintech:'fintech',ai:'ai',cloud:'cloud',mobile:'mobile',civic:'civic',health:'health',web3:'web3',web:'web'};
 const jobs=[
@@ -533,7 +536,7 @@ const certs=['Blockchain Basics · Coursera','Blockchain Fundamentals V2 · IBM'
 function card(p,lab){
   const links=(p.links||[]).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('');
   return `<article class="glass spot card ${lab?'':'reveal tilt'}" data-cats="${(p.cats||[]).join(' ')}" data-tags="${p.tags.join('|')}">
-    <div class="top"><div class="ico">${p.ico}</div><div class="status">${p.status}</div></div>
+    <div class="thumb"><img src="${p.img}" alt="${p.name} preview" loading="lazy" width="640" height="360"><span class="status">${p.status}</span></div>
     <h3>${p.name}</h3><p>${p.desc}</p>
     <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
     ${p.more?`<div class="more">${p.more}</div>`:''}
@@ -661,7 +664,7 @@ const cmds={
 full-stack software engineer · nairobi 🇰🇪
 fintech · ai integration · cloud · civic tech · mobile
 status: <span class="g">● open to new roles</span>`),
- projects:()=>out(projects.map(p=>`${p.ico} <span class="k">${p.name}</span> <span class="m">— ${p.status}</span>`).join('\n')+`\n🏛️ <span class="k">Participation Trace</span> <span class="m">— live:</span> <a href="https://participationtrace.netlify.app/" target="_blank" rel="noopener">participationtrace.netlify.app</a>`),
+ projects:()=>out(projects.map(p=>`▸ <span class="k">${p.name}</span> <span class="m">— ${p.status}</span>`).join('\n')+`\n▸ <span class="k">Participation Trace</span> <span class="m">— live:</span> <a href="https://participationtrace.netlify.app/" target="_blank" rel="noopener">participationtrace.netlify.app</a>`),
  stack:()=>out(Object.entries(skills).map(([g,l])=>`<span class="c">${g}</span>\n  ${l.join(' · ')}`).join('\n')),
  experience:()=>out(jobs.map(j=>`<span class="k">${j.when.padEnd(20)}</span>${j.role} <span class="m">@ ${j.org}</span>`).join('\n')),
  contact:()=>out(`✉  <a href="mailto:${EMAIL}">${EMAIL}</a>
